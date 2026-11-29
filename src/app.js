@@ -506,8 +506,8 @@
     const el = $('#openNow');
     const d = new Date();
     const m = (d.getUTCHours() * 60 + d.getUTCMinutes() + 300) % 1440;
-    const open = m >= 660 || m < 60;
-    el.textContent = open ? 'Открыто до 01:00' : 'Закрыто · откроемся в 11:00';
+    const open = m >= 600; // 10:00–24:00
+    el.textContent = open ? 'Открыто до 24:00' : 'Закрыто · откроемся в 10:00';
     el.classList.toggle('is-open', open);
   })();
 

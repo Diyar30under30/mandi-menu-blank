@@ -1324,7 +1324,7 @@ body.has-cart main { padding-bottom: 40px; }
 <div id="page">
 <header class="mast">
   <div class="wrap mast-in">
-    <p class="mast-top"><span class="reg" aria-hidden="true"></span><span>Бланк-меню</span><span class="mast-dot" aria-hidden="true">·</span><span>Астана</span><span class="mast-open" id="openNow">ежедневно 11:00–01:00</span></p>
+    <p class="mast-top"><span class="reg" aria-hidden="true"></span><span>Бланк-меню</span><span class="mast-dot" aria-hidden="true">·</span><span>Астана</span><span class="mast-open" id="openNow">ежедневно 10:00–24:00</span></p>
     <div class="mast-logo">
       <h1 class="logo"><span>Mandi</span> <span>Center</span></h1>
       <div class="stamp-ar" aria-hidden="true"><span class="stamp-ar-w" lang="ar" dir="rtl">مندي</span><span class="stamp-ar-s">манди</span></div>
@@ -2469,7 +2469,7 @@ body.has-cart main { padding-bottom: 40px; }
         <dl class="about-dl">
           <div><dt>Кухня</dt><dd>Арабская (йеменская) кухня<br><span class="about-hal">Халяльная кухня</span></dd></div>
           <div><dt>Адрес</dt><dd>Астана, ул. Максута Нарикбаева, 5</dd></div>
-          <div><dt>Часы</dt><dd>Ежедневно, 11:00–01:00</dd></div>
+          <div><dt>Часы</dt><dd>Ежедневно, 10:00–24:00</dd></div>
           <div><dt>Телефон</dt><dd class="mono">+7 778 245 35 72</dd></div>
         </dl>
         <div class="about-btns">
@@ -2482,7 +2482,7 @@ body.has-cart main { padding-bottom: 40px; }
         <p class="about-note">Бланк заказа хранится только на вашем телефоне и никуда не отправляется — заказ принимает официант. Цены указаны в тенге.</p>
       </div>
     </div>
-    <p class="colophon"><span>Mandi Center</span><span>Астана, ул. Максута Нарикбаева, 5</span><span>Ежедневно, 11:00–01:00</span></p>
+    <p class="colophon"><span>Mandi Center</span><span>Астана, ул. Максута Нарикбаева, 5</span><span>Ежедневно, 10:00–24:00</span></p>
   </div>
 </footer>
 
@@ -3074,8 +3074,8 @@ body.has-cart main { padding-bottom: 40px; }
     const el = $('#openNow');
     const d = new Date();
     const m = (d.getUTCHours() * 60 + d.getUTCMinutes() + 300) % 1440;
-    const open = m >= 660 || m < 60;
-    el.textContent = open ? 'Открыто до 01:00' : 'Закрыто · откроемся в 11:00';
+    const open = m >= 600; // 10:00–24:00
+    el.textContent = open ? 'Открыто до 24:00' : 'Закрыто · откроемся в 10:00';
     el.classList.toggle('is-open', open);
   })();
 
